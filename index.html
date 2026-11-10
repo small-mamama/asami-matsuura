@@ -394,6 +394,58 @@ body.menu-open{overflow:hidden}
 
 </style>
 
+
+<style>
+/* ABOUT: 2つの書作品を斜めに並べる。画像はトリミングしない。 */
+.about-art-pair {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 35px 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+.about-art-pair img {
+  flex: none;
+  display: block;
+  height: auto !important;
+  object-fit: contain !important;
+  box-shadow: none;
+}
+.about-art-pair .about-love-image {
+  width: 57%;
+  transform: translateY(-42px) rotate(-1deg);
+  z-index: 1;
+}
+.about-art-pair .about-hisho-image {
+  width: 55%;
+  margin-left: -12%;
+  transform: translateY(42px) rotate(1.5deg);
+  z-index: 2;
+  filter: drop-shadow(0 15px 24px rgba(39,24,33,.14));
+}
+@media (max-width: 680px) {
+  .about-art-pair {
+    display: flex;
+    flex-direction: column;
+    padding: 0 3% 12px;
+    gap: 0;
+  }
+  .about-art-pair .about-love-image {
+    align-self: flex-start;
+    width: 80%;
+    transform: rotate(-1deg);
+  }
+  .about-art-pair .about-hisho-image {
+    align-self: flex-end;
+    width: 78%;
+    margin-left: 0;
+    margin-top: -5%;
+    transform: rotate(1.5deg);
+  }
+}
+</style>
 </head>
 <body>
 
@@ -445,13 +497,16 @@ body.menu-open{overflow:hidden}
       <p class="flower-copy">廃棄予定の花を押し花やドライフラワーとして残し、書と重ねて一つの作品へ。</p>
       <a class="more" href="flower-shodo.html">FLOWER SHODOについて詳しく見る <span>→</span></a>
     </div>
-    <a href="flower-shodo.html" class="flower-visual flower-visual-image" aria-label="FLOWER SHODO詳細ページへ"><img src="images/flower-mother.png" alt="FLOWER SHODO作品「母であり、私であり」"></a>
+    <a href="flower-shodo.html" class="flower-visual flower-visual-image" aria-label="FLOWER SHODO詳細ページへ"><img src="images/flower-mother-new.jpeg" alt="FLOWER SHODO作品「母であり、私であり」"></a>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap about-grid">
-    <div class="about-art"><img src="images/top-love-cutout.png" alt="書作品「愛」"></div>
+    <div class="about-art about-art-pair">
+      <img class="about-love-image" src="images/top-love-cutout.png" alt="書作品「愛」">
+      <img class="about-hisho-image" src="images/top-hisho.jpeg" alt="書作品「飛翔」。カラフルな花柄の額に収めた書作品" loading="lazy">
+    </div>
     <div>
       <p class="kicker">About</p>
       <p class="about-statement">
